@@ -7,9 +7,11 @@ import Modal from "../ui/Modal";
 import { exportAsJPG, exportAsPDF, exportAsPNG, shareByEmail } from "../../utils/export";
 import { launchConfetti } from "../../utils/confetti";
 import { STEP_LABELS } from "../../types/cv";
-import { PAGE_WIDTH } from "../templates/CVPage";
+import { PAGE_WIDTH, PAGE_HEIGHT } from "../templates/CVPage";
 
-
+const PREVIEW_WIDTH = 520;
+const PREVIEW_SCALE = PREVIEW_WIDTH / PAGE_WIDTH;
+const PREVIEW_HEIGHT = PAGE_HEIGHT * PREVIEW_SCALE;
 
 export default function Step7Review() {
   const { data, setTemplate, setLanguage, setStep } = useCVStore();
@@ -21,6 +23,16 @@ export default function Step7Review() {
   const handleSave = () => {
     launchConfetti();
     setSaved(true);
+  };
+
+  const handlePNG = async () => {
+    if (!previewRef.current) return;
+    await exportAsPNG(previewRef.current, "cv");
+  };
+
+  const handleJPG = async () => {
+    if (!previewRef.current) return;
+    await exportAsJPG(previewRef.current, "cv");
   };
 
   const summaryRows: { label: string; step: number; filled: boolean }[] = [
@@ -42,11 +54,10 @@ export default function Step7Review() {
       </p>
 
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_260px]">
-        {/* Vista previa grande */}
         <div>
           <div className="mb-3 flex items-center justify-between">
             <div className="flex gap-1 rounded-full bg-mist p-1 text-xs">
-              {(["es", "en"] as const).map((lang) => (
+              {["es", "en"] as const).map((lang) => (
                 <button
                   key={lang}
                   onClick={() => setLanguage(lang)}
@@ -63,25 +74,37 @@ export default function Step7Review() {
             </button>
           </div>
 
-          {/* Vista previa VISIBLE — solo para mirar, escala libremente con el contenedor */}
-          <div className="mx-auto max-w-sm">
-            <Template data={data} />
+          {/* Vista previa: el CV se escala proporcionalmente dentro de un marco fijo. */}
+          <div
+            className="mx-auto overflow-hidden rounded-xl border border-line bg-mist shadow-sm"
+            style={{
+              width: "100%",
+              maxWidth: PREVIEW_WIDTH,
+              height: "auto",
+              aspectRatio: `${PAGE_WIDTH} / ${PAGE_HEIGHT}`,
+            }}
+          >
+            <div
+              style={{
+                width: PAGE_WIDTH,
+                height: PAGE_HEIGHT,
+                transform: `scale(${PREVIEW_SCALE})`,
+                transformOrigin: "top left",
+              }}
+            >
+              <Template data={data} />
+            </div>
           </div>
 
-          {/*
-            Nodo de EXPORTACIÓN — oculto fuera de la pantalla, renderizado a tamaño real
-            (EXPORT_WIDTH, sin zoom ni contenedores que lo recorten). Es el único nodo que
-            usan las funciones de exportar/imprimir, así el PDF/PNG/JPG siempre sale
-            completo y a tamaño de documento real, sin importar cómo se vea la vista previa.
-          */}
-          <div
-            ref={previewRef}
-            id="cv-print-area"
-            aria-hidden="true"
-            className="pointer-events-none fixed left-[-10000px] top-0"
-            style={{ width: PAGE_WIDTH }}
-          >
-            <Template data={data} />
+          {/* Nodo independiente para exportación. Se mantiene renderizado y fuera del layout. */}
+          <div className="cv-export-layer" aria-hidden="true">
+            <div
+              ref={previewRef}
+              id="cv-print-area"
+              className="cv-export-container"
+            >
+              <Template data={data} />
+            </div>
           </div>
 
           <div className="mt-4 flex flex-wrap gap-3">
@@ -89,16 +112,11 @@ export default function Step7Review() {
             <Button onClick={() => shareByEmail(`CV de ${data.contact.firstName} ${data.contact.lastName}`)}>
               ✉ Email
             </Button>
-            <Button onClick={() => previewRef.current && exportAsPNG(previewRef.current, "cv")}>
-              ⬇ PNG
-            </Button>
-            <Button onClick={() => previewRef.current && exportAsJPG(previewRef.current, "cv")}>
-              ⬇ JPG
-            </Button>
+            <Button onClick={handlePNG}>⬇ PNG</Button>
+            <Button onClick={handleJPG}>⬇ JPG</Button>
           </div>
         </div>
 
-        {/* Panel lateral: plantillas + resumen */}
         <div>
           <h2 className="label-tag mb-2">Plantillas</h2>
           <div className="grid grid-cols-2 gap-3">
