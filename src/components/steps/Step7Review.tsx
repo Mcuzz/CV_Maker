@@ -74,14 +74,12 @@ export default function Step7Review() {
             </button>
           </div>
 
-          {/* Vista previa: el CV se escala proporcionalmente dentro de un marco fijo. */}
           <div
             className="mx-auto overflow-hidden rounded-xl border border-line bg-mist shadow-sm"
             style={{
               width: "100%",
               maxWidth: PREVIEW_WIDTH,
-              height: "auto",
-              aspectRatio: `${PAGE_WIDTH} / ${PAGE_HEIGHT}`,
+              height: PREVIEW_HEIGHT,
             }}
           >
             <div
@@ -96,7 +94,6 @@ export default function Step7Review() {
             </div>
           </div>
 
-          {/* Nodo independiente para exportación. Se mantiene renderizado y fuera del layout. */}
           <div className="cv-export-layer" aria-hidden="true">
             <div
               ref={previewRef}
