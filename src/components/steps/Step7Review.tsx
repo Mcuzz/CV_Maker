@@ -57,7 +57,7 @@ export default function Step7Review() {
         <div>
           <div className="mb-3 flex items-center justify-between">
             <div className="flex gap-1 rounded-full bg-mist p-1 text-xs">
-              {["es", "en"] as const).map((lang) => (
+              (["es", "en"] as const).map((lang) => (
                 <button
                   key={lang}
                   onClick={() => setLanguage(lang)}
