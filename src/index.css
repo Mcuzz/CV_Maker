@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .label-tag {
+    @apply text-[11px] uppercase tracking-[0.18em] text-ink/50 font-medium;
+  }
+  .btn-pill {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink px-5 py-2.5 text-sm font-medium
+           transition-colors duration-150 hover:bg-ink hover:text-paper disabled:opacity-30 disabled:pointer-events-none;
+  }
+  .btn-pill-solid {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-paper
+           transition-colors duration-150 hover:bg-ink disabled:opacity-30 disabled:pointer-events-none;
+  }
+  .field-input {
+    @apply w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/30
+           outline-none transition-colors focus:border-accent;
+  }
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-ink/80;
+  }
+}
+
+@page {
+  size: letter; /* tamaño carta real — se propaga al diálogo de impresión / PDF */
+  margin: 0;
+}
+
+/* Print styles for the CV export */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #cv-print-area,
+  #cv-print-area * {
+    visibility: visible;
+  }
+  #cv-print-area {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+  }
+}
