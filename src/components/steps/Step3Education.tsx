@@ -96,6 +96,7 @@ export default function Step3Education() {
             value={draft.institution}
             onChange={(e) => setDraft({ ...draft, institution: e.target.value })}
           />
+          
           <div className="grid grid-cols-2 gap-4">
             <Input
               label="Inicio"

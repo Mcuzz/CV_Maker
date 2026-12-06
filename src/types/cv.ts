@@ -29,9 +29,11 @@ export interface EducationItem {
   id: string;
   title: string;
   institution: string;
+  location?: string;
   startDate: string;
   endDate: string;
   description?: string;
+
 }
 
 export interface SkillItem {
@@ -53,6 +55,7 @@ export interface CVData {
   summary: string;
   experience: ExperienceItem[];
   education: EducationItem[];
+  location?: string;
   skills: SkillItem[];
   customSections: CustomSection[];
   templateId: TemplateId;

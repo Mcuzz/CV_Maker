@@ -24,7 +24,8 @@ export default function TemplateThumbnail({
       className={`overflow-hidden rounded-md border border-line bg-white ${className}`}
       style={{ width, height }}
     >
-      <div style={{ zoom, width: PAGE_WIDTH }}>
+      {/* text-left: las miniaturas viven dentro de un <button>, que centra el texto por defecto */}
+      <div className="text-left" style={{ zoom, width: PAGE_WIDTH }}>
         <Component data={data} />
       </div>
     </div>

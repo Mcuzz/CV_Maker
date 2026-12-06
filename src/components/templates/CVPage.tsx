@@ -22,8 +22,12 @@ interface CVPageProps {
 export default function CVPage({ children, className = "" }: CVPageProps) {
   return (
     <div
-      className={`bg-white text-ink shadow-sm ${className}`}
-      style={{ width: PAGE_WIDTH, minHeight: PAGE_HEIGHT }}
+      className={`bg-white text-ink shadow-sm print:shadow-none ${className}`}
+      style={{
+        width: PAGE_WIDTH,
+        height: PAGE_HEIGHT,
+        boxSizing: "border-box",
+      }}
     >
       {children}
     </div>

@@ -2,40 +2,28 @@ import { useState } from "react";
 import { useCVStore } from "../../store/useCVStore";
 import { getTemplate, templateRegistry } from "../templates/templateRegistry";
 import TemplateThumbnail from "../templates/TemplateThumbnail";
+import ScaledPage from "../templates/ScaledPage";
 import Modal from "../ui/Modal";
 
 export default function PreviewPanel() {
   const { data, setTemplate } = useCVStore();
-  const [expanded, setExpanded] = useState(false);
   const [pickingTemplate, setPickingTemplate] = useState(false);
   const Template = getTemplate(data.templateId).component;
 
   return (
-    <div className="w-full lg:w-[340px] lg:shrink-0">
+    <div className="w-full">
       <div className="sticky top-8">
-        <button
-          onClick={() => setExpanded(true)}
-          id="cv-print-area"
-          className="block w-full overflow-hidden rounded-lg border border-line transition-shadow hover:shadow-md"
-          title="Click para ver en grande"
-        >
+        <ScaledPage>
           <Template data={data} />
-        </button>
+        </ScaledPage>
 
         <button
           onClick={() => setPickingTemplate(true)}
-          className="btn-pill mt-3 w-full text-xs"
+          className="btn-pill mx-auto mt-3 flex text-xs"
         >
           ⇄ Cambiar plantilla
         </button>
       </div>
-
-      {/* Vista ampliada */}
-      <Modal open={expanded} onClose={() => setExpanded(false)} title="Vista previa">
-        <div className="mx-auto max-w-md">
-          <Template data={data} />
-        </div>
-      </Modal>
 
       {/* Selector de plantillas */}
       <Modal open={pickingTemplate} onClose={() => setPickingTemplate(false)} title="Elige una plantilla">

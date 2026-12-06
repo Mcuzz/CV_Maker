@@ -28,13 +28,20 @@ export default function App() {
     <div className="flex min-h-screen flex-col lg:flex-row">
       <StepSidebar />
 
-      <main className="flex-1 px-6 py-10 lg:px-12">
+      <main className="min-w-0 flex-1 px-6 py-10 lg:px-10">
         {isReview ? (
           <CurrentStepComponent />
         ) : (
-          <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
-            <CurrentStepComponent />
-            <PreviewPanel />
+          <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-10">
+            {/* Formulario: ancho fijo y cómodo */}
+            <div className="min-w-0 lg:w-[480px] lg:shrink-0">
+              <CurrentStepComponent />
+            </div>
+
+            {/* Vista previa: ocupa todo el espacio restante */}
+            <div className="min-w-0 flex-1">
+              <PreviewPanel />
+            </div>
           </div>
         )}
       </main>
