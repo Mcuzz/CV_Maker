@@ -42,7 +42,7 @@ export default function TemplateMinimal({ data }: { data: CVData }) {
           )}
         </div>
 
-        {summary && <p className="max-w-[70%] pt-4 text-ink/70">{summary}</p>}
+        {summary && <p className="max-w-[100%] pt-4 text-ink/70">{summary}</p>}
 
         {/* Experiencia: 2 columnas */}
         {experience.length > 0 && (
