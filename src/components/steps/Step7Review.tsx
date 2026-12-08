@@ -309,29 +309,27 @@ export default function Step7Review() {
       {/* ============================================================
           MODAL DE GUARDADO
       ============================================================ */}
-      <Modal
-        open={saved}
-        onClose={() => setSaved(false)}
-        title=""
-      >
-        <div className="py-6 text-center">
-          <p className="font-display text-2xl">
-            ¡Suerte!
-          </p>
+      <Modal open={saved} onClose={() => setSaved(false)} title="">
+  <div className="py-6 text-center">
+    <p className="font-display text-2xl">¡Suerte!</p>
+    <p className="mt-2 text-sm text-ink/60">y gracias por hacerme útil :&gt;</p>
 
-          <p className="mt-2 text-sm text-ink/60">
-            y gracias por hacerme útil :&gt;
-          </p>
+    <a
+      href="https://buymeacoffee.com/Mcorde"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="mt-6 inline-flex items-center gap-2 rounded-full border border-ink bg-[#FFDD00] px-5 py-2.5 text-sm font-medium text-ink transition-transform hover:-translate-y-0.5"
+    >
+      ☕ Invítame un café
+    </a>
 
-          <Button
-            variant="solid"
-            className="mt-6"
-            onClick={() => setSaved(false)}
-          >
-            Listo
-          </Button>
-        </div>
-      </Modal>
+    <div className="mt-3">
+      <Button variant="ghost" onClick={() => setSaved(false)}>
+        Listo
+      </Button>
+    </div>
+  </div>
+</Modal>
     </div>
   );
 }
