@@ -1,6 +1,7 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
 
 @layer base {
   html {
@@ -32,6 +33,7 @@
   .field-label {
     @apply mb-1.5 block text-sm font-medium text-ink/80;
   }
+
 }
 
 @page {

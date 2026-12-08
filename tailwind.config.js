@@ -17,7 +17,13 @@ export default {
         display: ["'Fraunces'", "serif"],
         sans: ["'Inter'", "system-ui", "sans-serif"],
       },
+      fontFamily: {
+        mono: ["IBM Plex Mono", "monospace"],
+        editorial: ["Archivo Black", "sans-serif"],
+        condensed: ["Barlow Condensed", "sans-serif"],
+      },
     },
   },
   plugins: [],
+
 };
