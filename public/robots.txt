@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tu-app.onrender.com/sitemap.xml
+Sitemap: https://cv-maker-famn.onrender.com/sitemap.xml
